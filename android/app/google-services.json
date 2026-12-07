@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "586556890188",
+    "project_id": "notly-4b4e5",
+    "storage_bucket": "notly-4b4e5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:586556890188:android:64d8cd5def39fc011128e9",
+        "android_client_info": {
+          "package_name": "mx.edu.utng.notly"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA3ZpG2yF2n3A9J65v5n8VbOz2pOEZHozc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -46,3 +46,8 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firma de Play Store (NUNCA subir a GitHub)
+/android/key.properties
+*.jks
+*.keystore

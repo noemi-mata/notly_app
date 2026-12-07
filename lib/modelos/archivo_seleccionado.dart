@@ -1,17 +1,22 @@
-/// Archivo (o fotos) elegido antes de subirlo.
+import 'apunte.dart';
+
+/// Archivo elegido (o generado con el escáner) antes de subirlo.
 class ArchivoSeleccionado {
   const ArchivoSeleccionado({
     required this.nombre,
-    required this.tamanoMb,
+    required this.tamanoBytes,
     required this.paginas,
+    required this.origen,
     this.rutas = const [],
   });
 
   final String nombre;
-  final double tamanoMb;
+  final int tamanoBytes;
   final int paginas;
+  final OrigenApunte origen;
 
-  /// Rutas reales en el teléfono. Una sola para PDF/DOCX; una por foto
-  /// cuando se escanea con la cámara.
+  /// Rutas reales en el teléfono (en web, direcciones blob).
   final List<String> rutas;
+
+  double get tamanoMb => tamanoBytes / 1048576;
 }

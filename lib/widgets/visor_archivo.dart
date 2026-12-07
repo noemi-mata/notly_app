@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart' show PdfViewer;
 
 import '../data/archivos_service.dart';
+import '../modelos/apunte.dart';
 import 'app_tema.dart';
 import 'componentes.dart';
 
@@ -209,6 +210,89 @@ class _SinArchivo extends StatelessWidget {
               'Apunte de ejemplo: no tiene un archivo guardado. Los apuntes que subas sí se podrán ver aquí.'),
         ],
       ),
+    );
+  }
+}
+
+
+/// Visor de un apunte guardado en Supabase: primero baja el archivo
+/// (o pide una dirección firmada en web) y luego lo muestra.
+class VisorApunte extends StatefulWidget {
+  const VisorApunte({super.key, required this.apunte});
+
+  final Apunte apunte;
+
+  @override
+  State<VisorApunte> createState() => _VisorApunteState();
+}
+
+class _VisorApunteState extends State<VisorApunte> {
+  late Future<List<String>> _rutas;
+  String _clave = '';
+
+  void _preparar() {
+    final clave = widget.apunte.rutas.join('|');
+    if (clave == _clave) return;
+    _clave = clave;
+    _rutas = ArchivosService.locales(widget.apunte.rutas);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _preparar();
+  }
+
+  @override
+  void didUpdateWidget(VisorApunte old) {
+    super.didUpdateWidget(old);
+    _preparar();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final a = widget.apunte;
+    return FutureBuilder<List<String>>(
+      future: _rutas,
+      builder: (context, s) {
+        if (s.connectionState != ConnectionState.done) {
+          return const Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 12),
+                TextoSuave('Descargando archivo…'),
+              ],
+            ),
+          );
+        }
+        if (s.hasError) {
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const TextoSuave(
+                    'No se pudo cargar el archivo. Revisa tu conexión.',
+                    centrado: true),
+                TextButton(
+                  onPressed: () => setState(() {
+                    _clave = '';
+                    _preparar();
+                  }),
+                  child: const Text('Reintentar'),
+                ),
+              ],
+            ),
+          );
+        }
+        return VisorArchivo(
+          rutas: s.data ?? const [],
+          nombre: a.nombreArchivo,
+          titulo: a.tema,
+          paginas: a.paginas,
+        );
+      },
     );
   }
 }

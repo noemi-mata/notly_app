@@ -11,11 +11,26 @@ class AppColores {
   static const error = Color(0xFFB42318);
   static const errorSuave = Color(0xFFFDF2F1);
   static const exito = Color(0xFF1F7A3D);
+  static const aviso = Color(0xFFB45309);
 
   static const morado = Color(0xFF5B45C8);
   static const rosa = Color(0xFFB8325F);
   static const verde = Color(0xFF1F7A3D);
   static const terracota = Color(0xFFB4532A);
+  static const turquesa = Color(0xFF0F766E);
+  static const grafito = Color(0xFF374151);
+
+  /// Colores que se pueden elegir para clases y materias.
+  static const paleta = [
+    primario,
+    morado,
+    rosa,
+    verde,
+    terracota,
+    turquesa,
+    aviso,
+    grafito,
+  ];
 }
 
 class AppTema {

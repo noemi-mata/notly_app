@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
-import '../modelos/archivo_seleccionado.dart';
 import '../widgets/app_tema.dart';
 import '../widgets/componentes.dart';
 import '../widgets/visor_archivo.dart';
@@ -17,7 +16,6 @@ class EscanearView extends StatefulWidget {
 class _EscanearViewState extends State<EscanearView> {
   final _picker = ImagePicker();
   final List<String> _fotos = [];
-  final List<int> _tamanos = [];
   int _sel = 0;
   bool _ocupado = false;
 
@@ -29,11 +27,9 @@ class _EscanearViewState extends State<EscanearView> {
         source: ImageSource.camera,
         imageQuality: 85,
       );
-      final tam = foto == null ? 0 : await foto.length();
       if (foto != null && mounted) {
         setState(() {
           _fotos.add(foto.path);
-          _tamanos.add(tam);
           _sel = _fotos.length - 1;
         });
       }
@@ -50,11 +46,9 @@ class _EscanearViewState extends State<EscanearView> {
   Future<void> _galeria() async {
     try {
       final fotos = await _picker.pickMultiImage(imageQuality: 85);
-      final tams = [for (final f in fotos) await f.length()];
       if (fotos.isNotEmpty && mounted) {
         setState(() {
           _fotos.addAll(fotos.map((f) => f.path));
-          _tamanos.addAll(tams);
           _sel = _fotos.length - 1;
         });
       }
@@ -66,22 +60,14 @@ class _EscanearViewState extends State<EscanearView> {
   void _quitar(int i) {
     setState(() {
       _fotos.removeAt(i);
-      _tamanos.removeAt(i);
       if (_sel >= _fotos.length) _sel = _fotos.isEmpty ? 0 : _fotos.length - 1;
     });
   }
 
+  /// Devuelve las fotos; luego se ordenan, recortan y se genera el PDF
+  /// en la pantalla de gestión de páginas.
   void _listo() {
-    final bytes = _tamanos.fold<int>(0, (a, b) => a + b);
-    final ahora = DateTime.now();
-    final ext = _fotos.first.toLowerCase().endsWith('.png') ? 'png' : 'jpg';
-    final hora = '${ahora.hour}${ahora.minute.toString().padLeft(2, '0')}';
-    Navigator.of(context).pop(ArchivoSeleccionado(
-      nombre: 'Escaneo-${ahora.day}-${ahora.month}-$hora.$ext',
-      tamanoMb: bytes / 1048576,
-      paginas: _fotos.length,
-      rutas: List.of(_fotos),
-    ));
+    Navigator.of(context).pop(List<String>.of(_fotos));
   }
 
   Widget _marco() {
@@ -199,7 +185,7 @@ class _EscanearViewState extends State<EscanearView> {
               Text(
                 n == 0
                     ? 'Toma una foto de tu apunte o elige de la galería'
-                    : '$n ${n == 1 ? 'página' : 'páginas'} · toca el botón azul para agregar otra',
+                    : '$n ${n == 1 ? 'página' : 'páginas'} · luego podrás recortarlas y ordenarlas',
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Color(0xFFCBD5E1)),
               ),

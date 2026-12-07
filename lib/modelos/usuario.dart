@@ -1,38 +1,51 @@
-/// Los tres roles de la app. Cada cuenta puede cambiar entre ellos
-/// desde el menú de la esquina.
-enum ModoUsuario { alumno, docente, administrador }
+import 'fechas.dart';
 
-extension ModoUsuarioX on ModoUsuario {
+/// Rol GLOBAL de la cuenta en toda la plataforma Notly.
+/// (Es distinto del rol que la persona tiene dentro de cada clase.)
+enum RolGlobal { usuario, moderador, administrador }
+
+extension RolGlobalX on RolGlobal {
   String get etiqueta => switch (this) {
-        ModoUsuario.alumno => 'Alumno',
-        ModoUsuario.docente => 'Docente',
-        ModoUsuario.administrador => 'Administrador',
+        RolGlobal.usuario => 'Usuario',
+        RolGlobal.moderador => 'Moderador',
+        RolGlobal.administrador => 'Administrador',
       };
+
+  /// Moderadores y administradores entran a la vista de moderación.
+  bool get puedeModerar => this != RolGlobal.usuario;
 }
 
-/// Una sola cuenta sirve para todo: cualquiera puede estudiar, crear clases
-/// (y ser su administrador/docente) y, si lo asigna un administrador general,
-/// administrar toda la app.
+/// Vista con la que se usa la app. Solo moderadores y administradores
+/// pueden cambiar a la vista de moderación (menú de la esquina).
+enum Vista { usuario, moderacion }
+
 class Usuario {
   Usuario({
     required this.id,
     required this.nombre,
-    this.matricula = '',
     required this.correo,
-    required this.contrasena,
-    this.esAdministrador = false,
+    this.rol = RolGlobal.usuario,
     this.suspendido = false,
-  });
+    this.motivoSuspension = '',
+    DateTime? creado,
+    this.eliminadoEn,
+  }) : creadoEn = creado ?? DateTime.now();
 
   final String id;
-  final String nombre;
-  final String matricula;
-  final String correo;
-  final String contrasena;
+  String nombre;
+  String correo;
 
-  /// Administrador general de Notly.
-  bool esAdministrador;
+  // La contraseña la guarda Supabase Auth con hash: la app nunca la ve.
+
+  RolGlobal rol;
   bool suspendido;
+  String motivoSuspension;
+  final DateTime creadoEn;
+
+  /// Baja lógica de la cuenta.
+  DateTime? eliminadoEn;
+
+  bool get eliminado => eliminadoEn != null;
 
   String get iniciales {
     final partes =
@@ -41,23 +54,14 @@ class Usuario {
     return partes.take(2).map((p) => p[0].toUpperCase()).join();
   }
 
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'nombre': nombre,
-        'matricula': matricula,
-        'correo': correo,
-        'contrasena': contrasena,
-        'esAdministrador': esAdministrador,
-        'suspendido': suspendido,
-      };
-
   factory Usuario.fromJson(Map<String, dynamic> j) => Usuario(
         id: j['id'] as String,
         nombre: j['nombre'] as String,
-        matricula: (j['matricula'] ?? '') as String,
         correo: j['correo'] as String,
-        contrasena: j['contrasena'] as String,
-        esAdministrador: (j['esAdministrador'] ?? false) as bool,
+        rol: RolGlobal.values.byName(j['rol'] as String),
         suspendido: (j['suspendido'] ?? false) as bool,
+        motivoSuspension: (j['motivo_suspension'] ?? '') as String,
+        creado: fechaDb(j['creado_en']),
+        eliminadoEn: fechaDbOpcional(j['eliminado_en']),
       );
 }

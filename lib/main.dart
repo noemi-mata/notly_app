@@ -1,19 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:pdfrx/pdfrx.dart' show pdfrxFlutterInitialize;
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-import 'data/app_store.dart';
-import 'views/login_view.dart';
-import 'views/shell_view.dart';
+import 'config.dart';
+import 'data/push_service.dart';
+import 'views/splash_view.dart';
 import 'widgets/app_tema.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   pdfrxFlutterInitialize();
-  try {
-    await AppStore.instance.cargar();
-  } catch (_) {}
+  if (Config.configurado) {
+    await Supabase.initialize(
+      url: Config.supabaseUrl,
+      anonKey: Config.supabaseAnonKey,
+    );
+  }
+  await PushService.iniciar();
   runApp(const NotlyApp());
 }
+
+/// Para navegar desde fuera de una pantalla (al tocar una notificación).
+final GlobalKey<NavigatorState> navegadorRaiz = GlobalKey<NavigatorState>();
 
 class NotlyApp extends StatelessWidget {
   const NotlyApp({super.key});
@@ -22,15 +30,11 @@ class NotlyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Notly',
+      navigatorKey: navegadorRaiz,
       debugShowCheckedModeBanner: false,
       theme: AppTema.claro,
-      // Si hay sesión muestra la app; si no, el inicio de sesión.
-      home: ListenableBuilder(
-        listenable: AppStore.instance,
-        builder: (context, _) => AppStore.instance.usuarioActual == null
-            ? const LoginView()
-            : const ShellView(),
-      ),
+      // El Splash restaura la sesión y decide: inicio de sesión o Dashboard.
+      home: const SplashView(),
     );
   }
 }

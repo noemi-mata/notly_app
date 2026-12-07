@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart' show XFile;
 
 import '../data/archivos_service.dart';
+import '../modelos/apunte.dart';
 import '../modelos/archivo_seleccionado.dart';
 import '../widgets/componentes.dart';
 
@@ -46,7 +47,8 @@ Future<ArchivoSeleccionado?> elegirArchivo(BuildContext context) async {
     final esPdf = f.name.toLowerCase().endsWith('.pdf');
     return ArchivoSeleccionado(
       nombre: f.name,
-      tamanoMb: f.size / 1048576,
+      tamanoBytes: f.size,
+      origen: OrigenApunte.archivo,
       paginas: esPdf && !kIsWeb ? await ArchivosService.paginasPdf(ruta) : 1,
       rutas: [ruta],
     );

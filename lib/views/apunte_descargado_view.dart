@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/app_store.dart';
 import '../data/archivos_service.dart';
+import '../modelos/apunte.dart';
 import '../widgets/app_tema.dart';
 import '../widgets/componentes.dart';
 import '../widgets/menu_inferior.dart';
@@ -13,17 +14,12 @@ class ApunteDescargadoView extends StatelessWidget {
   final String apunteId;
 
   /// Abre el apunte dentro de la app (PDF, imágenes) usando la copia descargada.
-  void _abrir(BuildContext context, List<String> rutas) {
+  void _abrir(BuildContext context) {
     final apunte = AppStore.instance.apuntePorId(apunteId);
     if (apunte == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => _LectorApunteView(
-          titulo: apunte.tema,
-          nombre: apunte.nombreArchivo,
-          rutas: rutas.isNotEmpty ? rutas : apunte.rutas,
-          paginas: apunte.paginas,
-        ),
+        builder: (_) => _LectorApunteView(apunte: apunte),
       ),
     );
   }
@@ -32,7 +28,6 @@ class ApunteDescargadoView extends StatelessWidget {
   Widget build(BuildContext context) {
     final store = AppStore.instance;
     final apunte = store.apuntePorId(apunteId);
-    final rutas = store.rutasDescargadas(apunteId);
 
     return Scaffold(
       body: SafeArea(
@@ -52,20 +47,20 @@ class ApunteDescargadoView extends StatelessWidget {
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
               const TextoSuave(
-                  'Se guardó en tu dispositivo y en la pestaña Descargas de Notly.',
+                  'Se guardó en tu dispositivo y en tu historial de Descargas.',
                   centrado: true),
               const SizedBox(height: 20),
               if (apunte != null)
                 TarjetaArchivo(
                   nombre: apunte.nombreArchivo,
                   detalle: 'Toca para abrirlo',
-                  onTap: () => _abrir(context, rutas),
+                  onTap: () => _abrir(context),
                 ),
               const Spacer(),
               SizedBox(
                 width: double.infinity,
                 child: FilledButton(
-                  onPressed: () => _abrir(context, rutas),
+                  onPressed: () => _abrir(context),
                   child: const Text('Abrir apunte'),
                 ),
               ),
@@ -78,9 +73,14 @@ class ApunteDescargadoView extends StatelessWidget {
                   onPressed: apunte == null
                       ? null
                       : () async {
-                          final error =
-                              await ArchivosService.guardarEnDispositivo(
-                                  apunte.nombreArchivo, apunte.rutas);
+                          String? error;
+                          try {
+                            error = await ArchivosService.guardarEnDispositivo(
+                                apunte.nombreArchivo,
+                                await ArchivosService.locales(apunte.rutas));
+                          } catch (_) {
+                            error = 'No se pudo descargar el archivo';
+                          }
                           if (context.mounted) {
                             mostrarMensaje(context,
                                 error ?? 'Apunte guardado en tu dispositivo');
@@ -95,10 +95,7 @@ class ApunteDescargadoView extends StatelessWidget {
                 child: OutlinedButton(
                   style:
                       OutlinedButton.styleFrom(minimumSize: const Size(0, 52)),
-                  onPressed: () {
-                    seccionActual.value = Seccion.clases;
-                    Navigator.of(context).popUntil((r) => r.isFirst);
-                  },
+                  onPressed: () => irASeccion(context, Seccion.inicio),
                   child: const Text('Volver al inicio'),
                 ),
               ),
@@ -111,17 +108,9 @@ class ApunteDescargadoView extends StatelessWidget {
 }
 
 class _LectorApunteView extends StatelessWidget {
-  const _LectorApunteView({
-    required this.titulo,
-    required this.nombre,
-    required this.rutas,
-    required this.paginas,
-  });
+  const _LectorApunteView({required this.apunte});
 
-  final String titulo;
-  final String nombre;
-  final List<String> rutas;
-  final int paginas;
+  final Apunte apunte;
 
   @override
   Widget build(BuildContext context) {
@@ -131,16 +120,9 @@ class _LectorApunteView extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
           child: Column(
             children: [
-              Encabezado(titulo: titulo, tamano: 19),
+              Encabezado(titulo: apunte.tema, tamano: 19),
               const SizedBox(height: 12),
-              Expanded(
-                child: VisorArchivo(
-                  rutas: rutas,
-                  nombre: nombre,
-                  titulo: titulo,
-                  paginas: paginas,
-                ),
-              ),
+              Expanded(child: VisorApunte(apunte: apunte)),
             ],
           ),
         ),

@@ -1,0 +1,68 @@
+# ============================================
+#  Notly - .gitignore
+#  Noemi Mata Ruiz GTID244
+# ============================================
+
+# ---------- Archivos de firma y secretos (NUNCA subir) ----------
+key.properties
+android/key.properties
+*.jks
+*.keystore
+.env
+.env.*
+*.pem
+*.p12
+# Claves de Supabase / servicios (la service_role NUNCA va en la app ni en el repo)
+lib/config/secrets.dart
+supabase/.env
+# Configuración de Firebase (no es una contraseña, pero se mantiene fuera del repo público)
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+
+# ---------- Flutter / Dart ----------
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+*.g.dart.bak
+
+# ---------- Android ----------
+android/.gradle/
+android/captures/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/gradlew
+android/gradlew.bat
+android/gradle/wrapper/gradle-wrapper.jar
+*.iml
+.cxx/
+
+# ---------- iOS ----------
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/Generated.xcconfig
+ios/Flutter/ephemeral/
+**/xcuserdata/
+
+# ---------- Web ----------
+web/.dart_tool/
+
+# ---------- IDE / Sistema ----------
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# ---------- APK generados (se suben al Release, no al repo) ----------
+*.apk
+*.aab
