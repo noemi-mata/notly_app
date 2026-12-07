@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-<<<<<<< HEAD
 import '../config.dart';
 import '../data/app_store.dart';
 import '../widgets/app_tema.dart';
@@ -9,11 +8,6 @@ import 'shell_view.dart';
 
 /// Splash: muestra el logotipo mientras se restaura la sesión de Supabase y
 /// luego pasa al inicio de sesión o, si hay una sesión activa, al Dashboard.
-=======
-import '../widgets/app_tema.dart';
-
-/// Pantalla de bienvenida: logo de Notly con una animación corta.
->>>>>>> 144bfa32d04b7b7609575258d6b948bbdce75a6f
 class SplashView extends StatefulWidget {
   const SplashView({super.key});
 
@@ -23,7 +17,6 @@ class SplashView extends StatefulWidget {
 
 class _SplashViewState extends State<SplashView>
     with SingleTickerProviderStateMixin {
-<<<<<<< HEAD
   late final AnimationController _anim = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 900),
@@ -51,27 +44,11 @@ class _SplashViewState extends State<SplashView>
   @override
   void dispose() {
     _anim.dispose();
-=======
-  late final AnimationController _control = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 1100),
-  )..forward();
-
-  late final Animation<double> _escala =
-      CurvedAnimation(parent: _control, curve: Curves.elasticOut);
-  late final Animation<double> _opacidad =
-      CurvedAnimation(parent: _control, curve: const Interval(0.3, 1));
-
-  @override
-  void dispose() {
-    _control.dispose();
->>>>>>> 144bfa32d04b7b7609575258d6b948bbdce75a6f
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-<<<<<<< HEAD
     if (_listo && !Config.configurado) return const _FaltaConfiguracion();
     if (_listo) {
       // A partir de aquí la raíz cambia sola al iniciar o cerrar sesión.
@@ -135,89 +112,12 @@ class _SplashViewState extends State<SplashView>
               height: 26,
               child: CircularProgressIndicator(strokeWidth: 3),
             ),
-=======
-    return Scaffold(
-      backgroundColor: AppColores.fondo,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    ScaleTransition(
-                      scale: _escala,
-                      child: Container(
-                        width: 112,
-                        height: 112,
-                        alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          color: AppColores.primario,
-                          borderRadius: BorderRadius.circular(30),
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColores.primario.withValues(alpha: 0.3),
-                              blurRadius: 28,
-                              offset: const Offset(0, 12),
-                            ),
-                          ],
-                        ),
-                        child: const Text(
-                          'N',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 28 * 2,
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 28),
-                    FadeTransition(
-                      opacity: _opacidad,
-                      child: const Column(
-                        children: [
-                          Text(
-                            'Notly',
-                            style: TextStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.w800,
-                              color: AppColores.texto,
-                            ),
-                          ),
-                          SizedBox(height: 8),
-                          Text(
-                            'Comparte y encuentra los apuntes de tu grupo',
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 14,
-                              color: AppColores.textoSuave,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-            const Padding(
-              padding: EdgeInsets.only(bottom: 36),
-              child: SizedBox(
-                width: 28,
-                height: 28,
-                child: CircularProgressIndicator(strokeWidth: 3),
-              ),
-            ),
->>>>>>> 144bfa32d04b7b7609575258d6b948bbdce75a6f
           ],
         ),
       ),
     );
   }
 }
-<<<<<<< HEAD
 
 
 /// Aviso si todavía no se pusieron las llaves de Supabase en config.dart.
@@ -255,5 +155,3 @@ class _FaltaConfiguracion extends StatelessWidget {
     );
   }
 }
-=======
->>>>>>> 144bfa32d04b7b7609575258d6b948bbdce75a6f
