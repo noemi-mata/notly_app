@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notly - Apuntes Compartidos</title>
+<style>
+  :root { --c1:#4f46e5; --c2:#0ea5e9; --txt:#1f2937; --bg:#f8fafc; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--txt); background:var(--bg); line-height:1.6; }
+  header { background: linear-gradient(135deg, var(--c1), var(--c2)); color:#fff; text-align:center; padding:56px 20px; }
+  header h1 { margin:0 0 8px; font-size:2.4rem; }
+  header p { margin:0 auto 24px; max-width:560px; opacity:.95; }
+  .btn { display:inline-block; background:#fff; color:var(--c1); font-weight:700; padding:14px 28px; border-radius:999px; text-decoration:none; box-shadow:0 4px 14px rgba(0,0,0,.2); }
+  .btn:hover { transform:translateY(-1px); }
+  .sub { display:block; margin-top:10px; font-size:.85rem; opacity:.9; }
+  main { max-width:900px; margin:0 auto; padding:32px 20px 56px; }
+  section { margin-bottom:36px; }
+  h2 { color:var(--c1); border-bottom:2px solid #e5e7eb; padding-bottom:6px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:14px 16px; }
+  .shots { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+  .shots img { width:180px; border-radius:12px; border:1px solid #e5e7eb; box-shadow:0 2px 8px rgba(0,0,0,.1); }
+  .aviso { background:#fef3c7; border:1px solid #fcd34d; border-radius:10px; padding:12px 16px; }
+  footer { text-align:center; padding:24px; color:#6b7280; font-size:.9rem; }
+  a { color:var(--c1); }
+</style>
+</head>
+<body>
+<header>
+  <h1>Notly</h1>
+  <p>Apuntes Compartidos: comparte, escanea, busca y descarga apuntes por clase con tus compañeros.</p>
+  <a class="btn" href="https://github.com/noemi-mata/notly_app/releases/latest/download/notly-v1.0.0.apk">Descargar APK (Android)</a>
+  <span class="sub">Versión v1.0.0 · Android 7.0 o superior</span>
+</header>
+
+<main>
+  <section>
+    <h2>¿Qué es Notly?</h2>
+    <p>Notly es una app para que los estudiantes compartan sus apuntes por clase. Cada clase tiene su propio espacio donde sus integrantes suben, escanean, buscan y descargan apuntes organizados por materia o unidad.</p>
+  </section>
+
+  <section>
+    <h2>Funciones principales</h2>
+    <div class="grid">
+      <div class="card">📝 Registro e inicio de sesión con correo personal</div>
+      <div class="card">🏫 Clases públicas (con código) y privadas (con solicitud)</div>
+      <div class="card">📷 Escanear un apunte con la cámara o subir un archivo</div>
+      <div class="card">⬇️ Descargar apuntes al dispositivo</div>
+      <div class="card">🔎 Buscar por título o por nombre del alumno</div>
+      <div class="card">🚩 Reportar apuntes y moderación</div>
+      <div class="card">🔔 Notificaciones push</div>
+      <div class="card">👥 Tres roles en una cuenta: estudiante, docente y administrador</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Capturas</h2>
+    <div class="shots">
+      <img src="capturas/login.png" alt="Inicio de sesión" onerror="this.style.display='none'">
+      <img src="capturas/inicio.png" alt="Mis clases" onerror="this.style.display='none'">
+      <img src="capturas/clase.png" alt="Clase con apuntes" onerror="this.style.display='none'">
+      <img src="capturas/subir.png" alt="Subir apunte" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <section>
+    <h2>Cómo instalarla</h2>
+    <ol>
+      <li>Toca el botón <strong>Descargar APK</strong> desde tu celular Android.</li>
+      <li>Abre el archivo <code>notly-v1.0.0.apk</code> desde la carpeta de descargas.</li>
+      <li>Si Android lo pide, permite instalar apps desconocidas solo para el navegador o gestor de archivos que usaste.</li>
+      <li>Toca <strong>Instalar</strong>, abre Notly y crea tu cuenta con tu correo personal.</li>
+    </ol>
+    <p class="aviso">⚠️ Instala el APK únicamente si lo descargaste desde este sitio o desde el repositorio oficial. Es una versión de prueba académica y no está en Google Play.</p>
+  </section>
+
+  <section>
+    <h2>Permisos y privacidad</h2>
+    <p>La app usa internet (cuentas y apuntes), cámara (solo al escanear), notificaciones y almacenamiento (para guardar descargas). No pide ubicación, contactos ni micrófono. No se venden datos ni se usan para publicidad.</p>
+  </section>
+
+  <section>
+    <h2>Enlaces</h2>
+    <ul>
+      <li><a href="https://github.com/noemi-mata/notly_app">Repositorio en GitHub</a></li>
+      <li><a href="https://github.com/noemi-mata/notly_app/releases">Todas las versiones (Releases)</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  Autora: Noemi Mata Ruiz · GTID244 · UTNG<br>
+  Desarrollo de Aplicaciones Móviles · Unidad IV
+</footer>
+</body>
+</html>
