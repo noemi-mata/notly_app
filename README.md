@@ -166,4 +166,4 @@ Para una actualización: subir el número (`1.0.1+2`), compilar, crear un Releas
 
 ---
 
-**Autora:** Noemi Mata Ruiz — GTID244 — UTNG
+**Autora:** Noemi Mata Ruiz y Angel de Jesus Nolasco Rivera— GTID244 — UTNG
