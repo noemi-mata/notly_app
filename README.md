@@ -1,4 +1,10 @@
-<h3 style="color:red">Noemi Mata Ruiz GTID244</h3>
+<h3 style="color:red">Noemi Mata Ruiz Angel de Jesus Nolasco Rivera GTID244</h3>
+
+# 📒 Notly — Cartas Firmadas
+
+<img width="1200" height="1600" alt="WhatsApp Image 2026-12-09 at 6 04 59 PM" src="https://github.com/user-attachments/assets/ea7ffaca-a1d2-4180-bce1-cc39293fe3c0" />
+<img width="1200" height="1600" alt="WhatsApp Image 2026-12-09 at 6 04 59 PM (1)" src="https://github.com/user-attachments/assets/1304fef5-5f00-4ce3-a2f5-c85c5bbd46f7" />
+
 
 # 📒 Notly — Apuntes Compartidos
 
